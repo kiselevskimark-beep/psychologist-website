@@ -1,5 +1,10 @@
-import { products } from '../content/catalog';
-import { dictionaries, langs, type Lang } from './i18n';
+import { products } from '../content/catalog.ts';
+import { en } from '../content/en.ts';
+import { ru } from '../content/ru.ts';
+import type { Lang } from './i18n';
+
+const dictionaries = { ru, en };
+const langs = ['ru', 'en'] as const;
 
 export const paths = ['/', '/about', '/services', '/products', ...products.map((p) => `/products/${p.id}`), '/contact', '/privacy'];
 export const allRoutes = langs.flatMap((lang) => paths.map((path) => ({ lang, path, url: url(lang, path) })));

@@ -1,6 +1,6 @@
 # Psychologist & coach — bilingual editorial website
 
-React, TypeScript, Vite, Tailwind CSS. Russian (default) and English. Every page is prerendered to static HTML, so no server or paid service is needed.
+React, TypeScript, Vite, Tailwind CSS. Russian (default) and English. The build is plain static files: no server, SSR or paid service is needed.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run preview    # serve the built site
    git push -u origin main
    ```
 2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Settings: build command `npm run build`, output directory `dist`.
+3. Settings: build command `npm run build`, output directory `dist`. Nothing else: there is no second step to run after the build.
 4. Environment variables: `SITE_URL` = the public address (e.g. `https://example.com`), `NODE_VERSION` = `22`.
 5. Deploy. After adding a custom domain, update `SITE_URL` and redeploy.
 
@@ -54,9 +54,16 @@ No payments are processed. Set `paymentUrl` on a product (a hosted checkout link
 
 ## Routing
 
-- `/ru/…` and `/en/…` are real HTML files with their own title, description, canonical and `hreflang` tags; `sitemap.xml` and `robots.txt` are generated.
+- The build writes `index.html` for every `/ru/…` and `/en/…` address, so direct links and reloads work. Each file carries its own language, title, description, canonical and `hreflang` tags (see `vite.pages.ts`). Page content is rendered in the browser.
+- `sitemap.xml` and `robots.txt` are generated.
 - `/` forwards to the last used language (Russian by default).
-- Unknown addresses get `404.html`. No SPA fallback rule is needed, because every route exists as a file; a catch-all rewrite would turn missing pages into false "200 OK" answers.
+- Unknown addresses get `404.html`. Do not add a `/* /index.html` rewrite.
+- A new page needs a `<Route>` in `src/App.tsx` and an entry in `src/lib/routes.ts`.
+
+## Troubleshooting
+
+- `Cannot find module … dist-ssr/entry-server.js` or `scripts/prerender.mjs`: an old command or file is still in place. Set the build command to exactly `npm run build`, and delete `scripts/prerender.mjs` and `src/entry-server.tsx` from the repository.
+- The dashboard asks for a **Deploy command**: that is a Cloudflare *Workers* project. Create a **Pages** project instead.
 
 ## Before launch
 

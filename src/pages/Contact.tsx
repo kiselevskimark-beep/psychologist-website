@@ -11,7 +11,7 @@ export function Contact() {
   const { t } = useI18n();
   const { search } = useLocation();
   const c = t.contact;
-  // read after mount so the prerendered HTML matches the first client render
+  // apply the ?service= / ?product= preselection from the address
   const [preset, setPreset] = useState<{ booking?: Record<string, string>; message?: Record<string, string> }>({});
   useEffect(() => {
     const q = new URLSearchParams(search);
