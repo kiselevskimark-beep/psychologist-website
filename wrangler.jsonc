@@ -1,7 +1,4 @@
 {
-  "name": "psychologist-website",
-  "compatibility_date": "2026-12-13",
-  "assets": {
-    "directory": "./dist"
-  }
+  "name": "valeria-site",
+  "pages_build_output_dir": "./dist"
 }

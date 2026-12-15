@@ -1,7 +1,7 @@
 /* SITE SETTINGS — photos, links, show/hide sections, products, testimonials.
    Texts live in content/en.js and content/ru.js. Empty value = "not provided yet". */
 window.SITE_CONFIG = {
-  siteUrl: "https://psychologist-website.kiselevskimark.workers.dev",          // e.g. "https://your-domain.com" (then run: node tools/build.js)
+  siteUrl: "https://valeria-site.pages.dev",          // e.g. "https://your-domain.com" (then run: node tools/build.js)
   formEndpoint: "",     // URL of a form service that accepts JSON POST (e.g. Formspree)
   bookingUrl: "",       // future online booking page; if set, "Book" buttons open it
   contactEmail: "",     // public e-mail, shown in Contact and Legal

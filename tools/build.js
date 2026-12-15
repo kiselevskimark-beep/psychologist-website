@@ -43,4 +43,8 @@ fs.writeFileSync(path.join(root, "index.html"), `<!doctype html>
 `);
 fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\n" + (url ? `Sitemap: ${url}/sitemap.xml\n` : ""));
 if (url) fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}/</loc></url></urlset>\n`);
+// Add a version to CSS/JS/content links so phones do not keep showing an old copy.
+const crypto = require("crypto"), page = path.join(root, "index.html");
+fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/(href|src)="((?:assets\/(?:css|js)|content)\/[^"?]+)"/g, (all, attr, file) =>
+  `${attr}="${file}?v=${crypto.createHash("md5").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 8)}"`));
 console.log("index.html updated");
