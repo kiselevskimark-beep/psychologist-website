@@ -1,5 +1,4 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "psychologist-website",
   "compatibility_date": "2026-12-13",
   "assets": {

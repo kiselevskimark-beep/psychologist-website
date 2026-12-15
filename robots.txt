@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psychologist-website.kiselevskimark.workers.dev/sitemap.xml
